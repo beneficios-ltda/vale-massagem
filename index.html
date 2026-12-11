@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área de Benefícios</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f5f1e9;
+  color: #49351f;
+}
+
+.container {
+  width: 100%;
+  max-width: 390px;
+  background: white;
+  padding: 30px 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #00000012;
+  text-align: center;
+}
+
+.logo {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  margin: 8px 0;
+}
+
+p {
+  color: #817363;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-top: 13px;
+  border: 1px solid #ded4c5;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 9px;
+  background: #a87935;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.saldo {
+  background: #f7f0e4;
+  padding: 25px;
+  border-radius: 14px;
+  margin-top: 25px;
+}
+
+.numero {
+  font-size: 55px;
+  font-weight: bold;
+  color: #a87935;
+  margin: 12px;
+}
+
+.vale {
+  border: 1px solid #e4d4b9;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.footer {
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA DE LOGIN -->
+<div class="container" id="login">
+
+  <div class="logo">🔐</div>
+
+  <h2>Área de Benefícios</h2>
+
+  <p>
+    Entre na sua conta para consultar
+    seus benefícios disponíveis.
+  </p>
+
+  <input
+    type="text"
+    id="usuario"
+    placeholder="Nome de usuário"
+  >
+
+  <input
+    type="password"
+    id="senha"
+    placeholder="Senha"
+  >
+
+  <input
+    type="text"
+    id="codigo"
+    placeholder="Código de acesso"
+  >
+
+  <button onclick="entrar()">
+    ENTRAR NA MINHA CONTA
+  </button>
+
+  <div class="error" id="erro"></div>
+
+  <div class="footer">
+    Demonstração de presente • Área ilustrativa
+  </div>
+
+</div>
+
+<!-- TELA DE BENEFÍCIOS -->
+<div class="container hidden" id="painel">
+
+  <div class="logo">🎁</div>
+
+  <h2>Bem-vinda!</h2>
+
+  <p>
+    Seu acesso foi liberado.
+    Confira seu saldo de benefícios:
+  </p>
+
+  <div class="saldo">
+
+    <p>SALDO DE VALES</p>
+
+    <div class="numero">01</div>
+
+    <strong>Vale disponível</strong>
+
+  </div>
+
+  <div class="vale">
+
+    <div style="font-size:40px">💆‍♀️</div>
+
+    <h3>Vale-massagem</h3>
+
+    <p>
+      Você ganhou um momento especial
+      de relaxamento e cuidado!
+    </p>
+
+    <strong style="color:#a87935">
+      1 VALE DISPONÍVEL
+    </strong>
+
+    <p>
+      Válido somente mediante apresentação
+      do vale impresso.
+    </p>
+
+  </div>
+
+  <div class="footer">
+    Aproveite seu presente! ❤️
+  </div>
+
+</div>
+
+<script>
+function entrar() {
+  const usuario = document.getElementById("usuario").value.trim();
+  const senha = document.getElementById("senha").value;
+  const codigo = document.getElementById("codigo").value.trim();
+
+  const erro = document.getElementById("erro");
+
+  // Credenciais fictícias para demonstração
+  if (
+    usuario === "Taynar" &&
+    senha === "040325" &&
+    codigo === "20261210"
+  ) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("painel").classList.remove("hidden");
+  } else {
+    erro.textContent = "Dados incorretos. Confira e tente novamente.";
+  }
+}
+</script>
+
+</body>
+</html>
